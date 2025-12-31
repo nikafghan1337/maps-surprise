@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>برای دیدن موقعیت اینجا کلیک کنید 😊</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f4f6f8;
+      text-align: center;
+      padding: 40px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #result {
+      margin-top: 25px;
+      font-size: 16px;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>برای ادامه روی دکمه کلیک کن 👇</h2>
+  <p>⚠️ مرورگر ازت اجازهٔ موقعیت می‌خواهد</p>
+
+  <button onclick="getLocation()">دیدن موقعیت</button>
+
+  <div id="result"></div>
+
+  <script>
+    function getLocation() {
+      if (!navigator.geolocation) {
+        document.getElementById("result").innerHTML =
+          "مرورگر شما از موقعیت مکانی پشتیبانی نمی‌کند";
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function(position) {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+
+          const mapLink = `https://www.google.com/maps?q=${lat},${lon}`;
+
+          document.getElementById("result").innerHTML = `
+            <p>✅ شما میتوانید در گوگل مپ دنبال کنید</p>
+            <p><strong>Latitude:</strong> ${lat}</p>
+            <p><strong>Longitude:</strong> ${lon}</p>
+            <p>
+              <a href="${mapLink}" target="_blank">
+                📍 باز کردن در Google Maps
+              </a>
+            </p>
+          `;
+        },
+        function() {
+          document.getElementById("result").innerHTML =
+            "❌ اجازهٔ دسترسی داده نشد";
+        }
+      );
+    }
+  </script>
+
+</body>
+</html>
